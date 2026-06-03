@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "B站纯音频模式 — Audio Only for Bilibili",
+  "version": "1.1",
+  "description": "将哔哩哔哩视频切换为纯音频模式，节省流量和电量。支持自动切换、数据统计。",
+  "author": "Bilibili Audio Only",
+  "homepage_url": "https://www.bilibili.com",
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "*://*.bilibili.com/*"
+  ],
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "B站纯音频模式",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://*.bilibili.com/video/*", "*://*.bilibili.com/bangumi/*", "*://*.bilibili.com/list/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "matches": ["*://*.bilibili.com/*"],
+      "resources": ["icons/audio_wave.svg"]
+    }
+  ]
+}

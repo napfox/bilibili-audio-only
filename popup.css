@@ -1,0 +1,264 @@
+/* ============================================
+   B站纯音频模式 — Popup 样式
+   ============================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg: #ffffff;
+    --bg-secondary: #f6f8fa;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --text-secondary: #656d76;
+    --text-muted: #8c959f;
+    --primary: #0969da;
+    --primary-light: #ddf4ff;
+    --success: #1a7f37;
+    --success-light: #dafbe1;
+    --danger: #cf222e;
+    --danger-light: #ffebe9;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+body {
+    width: 340px;
+    min-height: 460px;
+    font-family: "Segoe UI", "Microsoft YaHei UI", -apple-system, sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--bg-secondary);
+    overflow-x: hidden;
+}
+
+.popup-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+}
+
+/* ==================== Header ==================== */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+.logo {
+    font-size: 28px;
+    line-height: 1;
+}
+.title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.2px;
+}
+.subtitle {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+/* ==================== Status Card ==================== */
+.status-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.status-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+.status-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+.status-value.on { color: var(--success); }
+.status-value.off { color: var(--text-muted); }
+.video-title {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==================== Toggle Button ==================== */
+.toggle-btn {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+.toggle-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+.toggle-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.toggle-btn.on {
+    background: var(--success-light);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+/* ==================== Info Grid ==================== */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+.info-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 8px;
+    text-align: center;
+}
+.info-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    font-family: "SF Mono", "Consolas", monospace;
+}
+.info-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+/* ==================== Section ==================== */
+.section {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+}
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+.link-btn {
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+.link-btn:hover {
+    background: var(--primary-light);
+}
+
+/* ==================== Global Stats ==================== */
+.global-stats {
+    display: flex;
+    gap: 12px;
+}
+.gstat {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+}
+.gstat-val {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    font-family: "SF Mono", "Consolas", monospace;
+}
+.gstat-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ==================== Setting ==================== */
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+    cursor: pointer;
+}
+.setting-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    appearance: none;
+    width: 40px;
+    height: 22px;
+    background: #d0d7de;
+    border-radius: 11px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
+    outline: none;
+}
+.toggle-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.toggle-switch:checked {
+    background: var(--success);
+}
+.toggle-switch:checked::after {
+    transform: translateX(18px);
+}
+
+/* ==================== Footer ==================== */
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 4px;
+    font-size: 10px;
+    color: var(--text-muted);
+}
+.footer .ver {
+    color: var(--border);
+}

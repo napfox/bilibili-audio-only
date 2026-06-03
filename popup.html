@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B站纯音频模式</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+    <div class="popup-container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="header-left">
+                <span class="logo">🔊</span>
+                <div>
+                    <h1 class="title">B站纯音频模式</h1>
+                    <p class="subtitle">Audio Only for Bilibili</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- 状态卡片 -->
+        <div class="status-card" id="status-card">
+            <div class="status-row">
+                <span class="status-label">当前状态</span>
+                <span class="status-value" id="status-text">检测中...</span>
+            </div>
+            <div class="status-row" id="video-info-row" style="display:none">
+                <span class="status-label">当前视频</span>
+                <span class="status-value video-title" id="video-title">-</span>
+            </div>
+        </div>
+
+        <!-- 主开关 -->
+        <button class="toggle-btn" id="toggle-btn" disabled>
+            <span class="toggle-icon">🔇</span>
+            <span class="toggle-text">开启纯音频模式</span>
+        </button>
+
+        <!-- 快捷信息 -->
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-val" id="info-watch-time">0:00</div>
+                <div class="info-label">本次收听</div>
+            </div>
+            <div class="info-item">
+                <div class="info-val" id="info-saved">0 KB</div>
+                <div class="info-label">已省流量</div>
+            </div>
+            <div class="info-item">
+                <div class="info-val" id="info-saved-pct">~90%</div>
+                <div class="info-label">带宽节省</div>
+            </div>
+        </div>
+
+        <!-- 全局统计 -->
+        <div class="section">
+            <div class="section-header">
+                <span>📊 全局统计</span>
+                <button class="link-btn" id="reset-stats-btn">重置</button>
+            </div>
+            <div class="global-stats">
+                <div class="gstat">
+                    <span class="gstat-val" id="gstat-data">0 MB</span>
+                    <span class="gstat-label">累计节省流量</span>
+                </div>
+                <div class="gstat">
+                    <span class="gstat-val" id="gstat-time">0 小时</span>
+                    <span class="gstat-label">累计收听时长</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 设置 -->
+        <div class="section">
+            <div class="section-header">
+                <span>⚙️ 设置</span>
+            </div>
+            <label class="setting-row">
+                <span class="setting-label">访问B站时自动开启</span>
+                <input type="checkbox" id="auto-enable" class="toggle-switch">
+            </label>
+        </div>
+
+        <!-- 底部 -->
+        <footer class="footer">
+            <span>💡 画面关闭，仅播放音频</span>
+            <span class="ver">v1.1</span>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
